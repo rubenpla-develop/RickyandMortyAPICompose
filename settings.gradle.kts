@@ -20,4 +20,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "Ricky and Morty API"
-include ':app'
+include(":app")
