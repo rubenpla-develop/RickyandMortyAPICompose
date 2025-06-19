@@ -128,6 +128,15 @@ spotless {
     target("src/*/java/**/*.java")
     googleJavaFormat("1.19.2")
   }
+  kotlin {
+    target("src/**/*.kt")
+    ktlint("1.2.1").editorConfigOverride(mapOf("android" to "true"))
+  }
+
+  kotlinGradle {
+    target("*.kts")
+    ktlint("1.2.1")
+  }
 }
 
 tasks.register("verify") {
