@@ -19,6 +19,10 @@ android {
     versionName = "1.0"
   }
 
+  sourceSets {
+    getByName("main").java.srcDirs("src/main/kotlin")
+  }
+
   buildFeatures {
     compose = true
   }
