@@ -37,6 +37,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
 import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
 import coil.compose.rememberAsyncImagePainter
@@ -55,6 +57,7 @@ import com.rickandmortyapi.ui.theme.rickAndMortyTheme
 @Composable
 fun homeScreen(
     viewModel: CharactersListViewModel = hiltViewModel(),
+    navigationController: NavHostController,
 ) {
     Scaffold(
         topBar = {
@@ -68,6 +71,7 @@ fun homeScreen(
             characterItemsList(
                 paddingValues = innerPadding,
                 viewModel = viewModel,
+                navigationController = navigationController,
             )
         },
     )
@@ -78,6 +82,7 @@ fun homeScreen(
 fun characterItemsList(
     viewModel: CharactersListViewModel,
     paddingValues: PaddingValues,
+    navigationController: NavHostController,
 ) {
     LaunchedEffect(Unit) {
         viewModel.dispatchIntent(HomeIntent.AllCharacters)
@@ -107,8 +112,11 @@ fun characterItemsList(
                         characterItems[itemIndex]?.let { characterEntity ->
                             characterItem(
                                 character = characterEntity,
-                                onCharacterClicked = {},
-                            )
+                            ) {
+//                                navigationController.navigate(
+//                                    "CharacterProfile?id=$it",
+//                                )
+                            }
                         }
                     }
                 }
@@ -267,6 +275,9 @@ fun characterItem(
 @Composable
 fun homeScreenPreview() {
     rickAndMortyTheme {
-        homeScreen()
+        homeScreen(
+            viewModel = hiltViewModel(),
+            navigationController = rememberNavController(),
+        )
     }
 }
