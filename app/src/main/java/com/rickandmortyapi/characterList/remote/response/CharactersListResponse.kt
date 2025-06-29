@@ -1,6 +1,7 @@
 package com.rickandmortyapi.characterList.remote.response
 
 import com.google.gson.annotations.SerializedName
+import com.rickandmortyapi.characterList.domain.entity.CharacterResultsEntity
 
 data class CharacterListResponse(
     @SerializedName("info") val info: Info,
@@ -34,4 +35,12 @@ data class LocationReference(
     @SerializedName("url") val url: String,
 )
 
+fun CharacterInfo.toEntity() = CharacterResultsEntity(
+    id = id,
+    name = name,
+    status = status,
+    species = species,
+    image = image,
+)
 
+fun List<CharacterInfo>.toEntity() = map { it.toEntity() }
