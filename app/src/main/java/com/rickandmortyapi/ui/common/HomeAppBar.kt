@@ -36,7 +36,7 @@ fun homeAppBar(title: String, contextualActions: () -> Unit, modifier: Modifier)
             )
         },
         actions = {
-            //val context = LocalContext.current
+            // val context = LocalContext.current
             val description = context.getString(R.string.content_description_home_app_bar_title)
             IconButton(
                 onClick = {
