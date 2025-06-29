@@ -1,4 +1,4 @@
-package com.rickandmortyapi
+package com.rickandmortyapi.ui.activity
 
 import android.annotation.SuppressLint
 import android.os.Bundle
@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import com.rickandmortyapi.R
 import com.rickandmortyapi.ui.theme.rickAndMortyTheme
 import dagger.hilt.android.AndroidEntryPoint
 
