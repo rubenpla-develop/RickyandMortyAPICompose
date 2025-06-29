@@ -103,7 +103,7 @@ fun characterItemsList(
                     .fillMaxHeight()
                     .padding(top = paddingValues.calculateTopPadding())
                     .background(color = PurpleGrey40)
-                    .testTag(stringResource(R.string.CharacterGrid)),
+                    .testTag(stringResource(R.string.test_tag_character_grid)),
                 columns = GridCells.Fixed(2),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
@@ -160,7 +160,7 @@ fun characterItem(
                 Log.i("characterItem", "Character with id ${character.id} clicked")
                 onCharacterClicked(character.id)
             }
-            .testTag(stringResource(R.string.CharacterItem)),
+            .testTag(stringResource(R.string.test_tag_character_item)),
     ) {
         ConstraintLayout {
             val (
@@ -236,7 +236,7 @@ fun characterItem(
                         top.linkTo(spacerTop.bottom)
                         start.linkTo(spacerStart.end)
                     }
-                    .testTag(stringResource(R.string.CharacterName)),
+                    .testTag(stringResource(R.string.test_tag_character_name)),
             )
             Text(
                 text = character.status,
@@ -250,7 +250,7 @@ fun characterItem(
                         bottom.linkTo(spacerBottom.top)
                         start.linkTo(spacerStart.end)
                     }
-                    .testTag(stringResource(R.string.CharacterStatus)),
+                    .testTag(stringResource(R.string.test_tag_character_status)),
             )
 
             Text(
