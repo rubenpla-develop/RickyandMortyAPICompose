@@ -1,3 +1,15 @@
 <resources>
     <string name="app_name">Ricky and Morty API</string>
+
+
+    <!-- TEST TAGS -->
+    <string name="HomeAppBarTitle" translatable="false">HomeAppBarTitle</string>
+    <string name="HomeAppBarFilterButton" translatable="false">HomeAppBarFilterButton</string>
+    <string name="HomeAppBar" translatable="false">HomeAppBar</string>
+    <string name="CharacterGrid" translatable="false">CharacterGrid</string>
+    <string name="CharacterItem" translatable="false">CharacterItem</string>
+    <string name="CharacterName" translatable="false">characterName</string>
+    <string name="CharacterSpecies" translatable="false">characterSpecies</string>
+    <string name="CharacterStatus" translatable="false">characterStatus</string>
+    <string name="LoadingItem" translatable="false">LoadingItem</string>
 </resources>
