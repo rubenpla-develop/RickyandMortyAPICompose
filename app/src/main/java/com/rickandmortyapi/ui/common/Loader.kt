@@ -23,7 +23,7 @@ fun loadingItem() {
             .padding(16.dp)
             .wrapContentSize(Alignment.Center)
             .testTag(
-                stringResource(R.string.LoadingItem),
+                stringResource(R.string.test_tag_loading_item),
             ),
         color = PinkA400,
     )

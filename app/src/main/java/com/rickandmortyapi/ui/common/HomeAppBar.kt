@@ -15,6 +15,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import com.rickandmortyapi.R
 import com.rickandmortyapi.ui.theme.PinkA400
 import com.rickandmortyapi.ui.theme.White
@@ -29,26 +31,30 @@ fun homeAppBar(title: String, contextualActions: () -> Unit, modifier: Modifier)
             Text(
                 text = title,
                 modifier = Modifier.testTag(
-                    stringResource(R.string.HomeAppBarTitle),
+                    stringResource(R.string.test_tag_home_app_bar_title),
                 ),
             )
         },
         actions = {
+            // val context = LocalContext.current
+            val description = context.getString(R.string.content_description_home_app_bar_title)
             IconButton(
                 onClick = {
                     Toast.makeText(context, "Contextual Actions click", Toast.LENGTH_SHORT).show()
                     contextualActions()
                 },
-                modifier = Modifier.testTag(stringResource(R.string.HomeAppBarFilterButton)),
+                modifier = Modifier.semantics {
+                    contentDescription = description
+                }.testTag(stringResource(R.string.test_tag_home_app_bar_contextual_actions)),
             ) {
                 Icon(
                     imageVector = Icons.Filled.FilterList,
-                    contentDescription = "Filter",
+                    contentDescription = stringResource(R.string.content_description_home_app_bar_contextual_actions),
                     tint = White,
                 )
             }
         },
-        modifier = modifier.testTag(stringResource(R.string.HomeAppBar)),
+        modifier = modifier.testTag(stringResource(R.string.test_tag_home_app_bar)),
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = PinkA400,
             titleContentColor = White,

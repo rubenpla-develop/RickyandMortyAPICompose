@@ -3,13 +3,18 @@
 
 
     <!-- TEST TAGS -->
-    <string name="HomeAppBarTitle" translatable="false">HomeAppBarTitle</string>
-    <string name="HomeAppBarFilterButton" translatable="false">HomeAppBarFilterButton</string>
-    <string name="HomeAppBar" translatable="false">HomeAppBar</string>
-    <string name="CharacterGrid" translatable="false">CharacterGrid</string>
-    <string name="CharacterItem" translatable="false">CharacterItem</string>
-    <string name="CharacterName" translatable="false">characterName</string>
-    <string name="CharacterSpecies" translatable="false">characterSpecies</string>
-    <string name="CharacterStatus" translatable="false">characterStatus</string>
-    <string name="LoadingItem" translatable="false">LoadingItem</string>
+    <string name="test_tag_home_app_bar_title" translatable="false">HomeAppBarTitle</string>
+    <string name="test_tag_home_app_bar_contextual_actions" translatable="false">HomeAppBarContextualActions</string>
+    <string name="test_tag_home_app_bar" translatable="false">HomeAppBar</string>
+    <string name="test_tag_character_grid" translatable="false">CharacterGrid</string>
+    <string name="test_tag_character_item" translatable="false">CharacterItem</string>
+    <string name="test_tag_character_name" translatable="false">characterName</string>
+    <string name="test_tag_character_species" translatable="false">characterSpecies</string>
+    <string name="test_tag_character_status" translatable="false">characterStatus</string>
+    <string name="test_tag_loading_item" translatable="false">LoadingItem</string>
+
+    <!-- Content Descriptions -->
+    <string name="content_description_home_app_bar_title" translatable="false">homeAppBarTitle</string>
+    <string name="content_description_home_app_bar_contextual_actions" translatable="false">homeAppBarContextualActions</string>
+
 </resources>
