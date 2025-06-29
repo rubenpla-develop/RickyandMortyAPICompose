@@ -13,7 +13,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.rickandmortyapi.characterList.ui.homeScreen
+import com.rickandmortyapi.ui.navigation.CHARACTER_ID_PARAM_NAME
+import com.rickandmortyapi.ui.navigation.DEFAULT_CHARACTER_ID
+import com.rickandmortyapi.ui.navigation.Routes
 import com.rickandmortyapi.ui.theme.rickAndMortyTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -29,7 +36,28 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background,
                 ) {
-                    homeScreen()
+                    val navigationController = rememberNavController()
+
+                    NavHost(
+                        navController = navigationController,
+                        startDestination = Routes.HomeScreen.route,
+                    ) {
+                        composable(Routes.HomeScreen.route) {
+                            homeScreen(
+                                navigationController = navigationController,
+                            )
+                        }
+                        composable(
+                            Routes.CharacterProfile.route,
+                            arguments = listOf(
+                                navArgument(CHARACTER_ID_PARAM_NAME) {
+                                    defaultValue = DEFAULT_CHARACTER_ID
+                                },
+                            ),
+                        ) { NavBackStackEntry ->
+                            // TODO missing composable for Character Profile Screen()
+                        }
+                    }
                 }
             }
         }
