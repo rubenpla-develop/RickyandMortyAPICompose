@@ -1,4 +1,4 @@
-package com.rickandmortyapi.commons
+package com.rickandmortyapi.ui.commons
 
 import android.content.Context
 import androidx.compose.ui.Modifier
