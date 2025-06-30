@@ -1,6 +1,7 @@
 package com.rickandmortyapi.characterInfo.remote.response
 
 import com.google.gson.annotations.SerializedName
+import com.rickandmortyapi.characterInfo.domain.entity.CharacterInfoEntity
 
 data class CharacterInfoResponse(
     @SerializedName("id") val id: Int,
@@ -25,4 +26,16 @@ data class Origin(
 data class LocationReference(
     @SerializedName("name") val name: String,
     @SerializedName("url") val url: String,
+)
+
+fun CharacterInfoResponse.toEntity() = CharacterInfoEntity(
+    id = id,
+    type = type,
+    gender = gender,
+    name = name,
+    status = status,
+    species = species,
+    origin = origin.name,
+    location = location.name,
+    image = image,
 )
