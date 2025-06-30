@@ -161,14 +161,14 @@ class HomeScreenTest {
         val expectedRoute = Routes.CharacterInfo.createRoute(fakeCharacter.id)
 
         every { characterListViewModel.state } returns MutableStateFlow(
-            HomeState.CharactersListData(characters = fakePagingData)
+            HomeState.CharactersListData(characters = fakePagingData),
         )
 
         composeTestRule.setContent {
             rickAndMortyTheme {
                 homeScreen(
                     navigationController = mockNavController,
-                    viewModel = characterListViewModel
+                    viewModel = characterListViewModel,
                 )
             }
         }

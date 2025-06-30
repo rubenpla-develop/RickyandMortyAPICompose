@@ -1,7 +1,7 @@
 package com.rickandmortyapi.utils
 
 import androidx.paging.PagingData
-import androidx.test.core.app.ApplicationProvider
+import com.rickandmortyapi.characterInfo.domain.entity.CharacterInfoEntity
 import com.rickandmortyapi.characterList.domain.entity.CharacterResultsEntity
 import com.rickandmortyapi.characterList.remote.response.toEntity
 import kotlinx.coroutines.flow.Flow
@@ -39,4 +39,18 @@ object CharactersFakeData {
     }
 
     private fun characters() = FakeCharacterListGenerator.loadCharactersList().results.toEntity()
+
+    fun getFakeCharacterInfoEntity(): CharacterInfoEntity {
+        return CharacterInfoEntity(
+            id = 123,
+            type = "Experiment",
+            gender = "Male",
+            name = "Ruben",
+            status = "Alive",
+            species = "Human",
+            origin = "Hearth",
+            location = "hearth",
+            image = "https://rickandmortyapi.com/api/character/avatar/20.jpeg",
+        )
+    }
 }
