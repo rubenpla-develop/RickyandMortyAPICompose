@@ -1,4 +1,4 @@
-package com.rickandmortyapi.domain
+package com.rickandmortyapi.domain.paging.util
 
 import com.rickandmortyapi.characterList.domain.entity.CharacterResultsEntity
 import com.rickandmortyapi.characterList.domain.entity.CharactersEntity

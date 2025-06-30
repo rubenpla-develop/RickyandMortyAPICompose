@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.navigation.NavHostController
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
@@ -14,12 +15,14 @@ import com.rickandmortyapi.characterList.ui.homeScreen
 import com.rickandmortyapi.characterList.ui.viewModel.CharactersListViewModel
 import com.rickandmortyapi.characterList.ui.viewModel.HomeIntent
 import com.rickandmortyapi.characterList.ui.viewModel.HomeState
+import com.rickandmortyapi.ui.navigation.Routes
 import com.rickandmortyapi.ui.theme.rickAndMortyTheme
 import com.rickandmortyapi.utils.CharactersFakeData
 import com.rickandmortyapi.utils.ComposeIdlingResource
 import io.mockk.MockKAnnotations
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.verify
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOn
@@ -149,7 +152,29 @@ class HomeScreenTest {
         composeTestRule.onNodeWithTag(context.getString(R.string.test_tag_character_item)).assertIsDisplayed()
     }
 
-    /*    @Test
+    @Test
     fun character_item_clicked_should_navigate_to_profile_screen() {
-    }*/
+        val mockNavController = mockk<NavHostController>(relaxed = true)
+        val fakeCharacter = CharactersFakeData.getFakeCharacterItem()
+        val fakePagingData = CharactersFakeData.getFakePagingDataWithSingleCharacter(fakeCharacter)
+            .flowOn(Dispatchers.IO)
+        val expectedRoute = Routes.CharacterInfo.createRoute(fakeCharacter.id)
+
+        every { characterListViewModel.state } returns MutableStateFlow(
+            HomeState.CharactersListData(characters = fakePagingData),
+        )
+
+        composeTestRule.setContent {
+            rickAndMortyTheme {
+                homeScreen(
+                    navigationController = mockNavController,
+                    viewModel = characterListViewModel,
+                )
+            }
+        }
+
+        composeTestRule.waitForIdle()
+        composeTestRule.onNodeWithTag(context.getString(R.string.test_tag_character_item)).performClick()
+        verify { mockNavController.navigate(expectedRoute) }
+    }
 }
