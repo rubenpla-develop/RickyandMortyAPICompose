@@ -38,6 +38,5 @@ object CharactersFakeData {
         return characters().first()
     }
 
-    private fun characters() = FakeCharacterListGenerator.loadCharactersList(ApplicationProvider.getApplicationContext())
-        .results.toEntity()
+    private fun characters() = FakeCharacterListGenerator.loadCharactersList().results.toEntity()
 }
