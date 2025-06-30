@@ -50,6 +50,7 @@ import com.rickandmortyapi.characterList.ui.viewModel.HomeIntent
 import com.rickandmortyapi.characterList.ui.viewModel.HomeState
 import com.rickandmortyapi.ui.common.homeAppBar
 import com.rickandmortyapi.ui.common.loadingItem
+import com.rickandmortyapi.ui.navigation.Routes
 import com.rickandmortyapi.ui.theme.PurpleGrey40
 import com.rickandmortyapi.ui.theme.rickAndMortyTheme
 
@@ -112,10 +113,8 @@ fun characterItemsList(
                         characterItems[itemIndex]?.let { characterEntity ->
                             characterItem(
                                 character = characterEntity,
-                            ) {
-//                                navigationController.navigate(
-//                                    "CharacterProfile?id=$it",
-//                                )
+                            ) { id ->
+                                navigationController.navigate(Routes.CharacterInfo.createRoute(id))
                             }
                         }
                     }

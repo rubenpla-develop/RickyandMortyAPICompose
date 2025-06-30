@@ -5,6 +5,7 @@ object ApiConstants {
     const val TIMEOUT = 30L
     const val PAGE_SIZE = 20
 
+    const val STATUS_CODE_500_INTERNAL_ERROR = 500
     const val STATUS_CODE_409_MISSING_QUERY_PARAM = 409 // Missing API/Hash/Timestamp query param
     const val STATUS_CODE_401_INVALID = 401 // Invalid Referrer
 

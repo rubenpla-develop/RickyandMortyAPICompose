@@ -16,7 +16,7 @@ class CharactersSource @Inject constructor(private val characterRepository: Char
     }
 
     override suspend fun load(params: LoadParams<Int>): LoadResult<Int, CharacterResultsEntity> {
-        val nextPage = params.key ?: 1 // TODO get from response?
+        val nextPage = params.key ?: 1
         val charactersResponse = characterRepository.getCharacters(nextPage)
 
         return if (charactersResponse.data == null) {
