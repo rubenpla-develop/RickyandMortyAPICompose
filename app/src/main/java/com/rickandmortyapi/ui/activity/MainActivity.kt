@@ -17,6 +17,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.rickandmortyapi.characterInfo.ui.characterInfoScreen
 import com.rickandmortyapi.characterList.ui.homeScreen
 import com.rickandmortyapi.ui.navigation.CHARACTER_ID_PARAM_NAME
 import com.rickandmortyapi.ui.navigation.DEFAULT_CHARACTER_ID
@@ -48,14 +49,21 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                         composable(
-                            Routes.CharacterProfile.route,
+                            Routes.CharacterInfo.route,
                             arguments = listOf(
                                 navArgument(CHARACTER_ID_PARAM_NAME) {
                                     defaultValue = DEFAULT_CHARACTER_ID
                                 },
                             ),
                         ) { NavBackStackEntry ->
-                            // TODO missing composable for Character Profile Screen()
+                            characterInfoScreen(
+                                characterId = NavBackStackEntry.arguments?.getString(
+                                    CHARACTER_ID_PARAM_NAME,
+                                )?.toInt(),
+                            ) {
+                                navigationController.navigate(Routes.HomeScreen.route)
+                                // navigationController.popBackStack()
+                            }
                         }
                     }
                 }
