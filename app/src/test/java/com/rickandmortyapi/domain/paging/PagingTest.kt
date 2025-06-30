@@ -1,10 +1,11 @@
-package com.rickandmortyapi.domain
+package com.rickandmortyapi.domain.paging
 
 import androidx.paging.PagingSource
 import com.rickandmortyapi.characterList.domain.CharactersSource
 import com.rickandmortyapi.characterList.domain.repository.CharacterRepository
 import com.rickandmortyapi.domain.entities.base.ErrorRecord
 import com.rickandmortyapi.domain.entities.base.Record
+import com.rickandmortyapi.domain.paging.util.FakeData
 import io.mockk.MockKAnnotations
 import io.mockk.coEvery
 import io.mockk.mockk

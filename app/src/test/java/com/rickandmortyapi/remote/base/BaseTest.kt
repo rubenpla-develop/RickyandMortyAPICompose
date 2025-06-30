@@ -1,4 +1,4 @@
-package com.rickandmortyapi.remote
+package com.rickandmortyapi.remote.base
 
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
@@ -6,6 +6,7 @@ import com.rickandmortyapi.remote.rest.RestApi
 import com.rickandmortyapi.remote.rest.RestApiImpl
 import com.rickandmortyapi.remote.retrofit.RetrofitApi
 import com.rickandmortyapi.remote.retrofit.RetrofitInterceptor
+import com.rickandmortyapi.remote.util.RemoteTestConstants
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import okhttp3.mockwebserver.MockResponse

@@ -1,7 +1,11 @@
-package com.rickandmortyapi.remote
+package com.rickandmortyapi.remote.rest
 
+import com.rickandmortyapi.characterInfo.remote.request.GetCharacterInfoRequest
+import com.rickandmortyapi.characterInfo.remote.response.CharacterInfoResponse
 import com.rickandmortyapi.characterList.remote.request.GetAllCharactersRequest
 import com.rickandmortyapi.characterList.remote.response.CharacterListResponse
+import com.rickandmortyapi.remote.RemoteException
+import com.rickandmortyapi.remote.base.BaseTest
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert
 import org.junit.Assert.assertThrows
@@ -16,6 +20,14 @@ class RestApiTest : BaseTest() {
         getResponse("characters_list_json_template.json", HttpURLConnection.HTTP_OK)
         val result = restApi.getCharacters(GetAllCharactersRequest(1))
         Assert.assertEquals(expectedResponse.results.size, result.results.size)
+    }
+
+    @Test
+    fun should_get_character_details_when_server_gives_success_response() = runBlocking {
+        val expectedResponse = getExpectedResponse("character_by_id_json_template.json", CharacterInfoResponse::class.java)
+        getResponse("character_by_id_json_template.json", HttpURLConnection.HTTP_OK)
+        val result = restApi.getCharacterInfo(GetCharacterInfoRequest(123))
+        Assert.assertEquals(expectedResponse.id, result.id)
     }
 
     @Test
