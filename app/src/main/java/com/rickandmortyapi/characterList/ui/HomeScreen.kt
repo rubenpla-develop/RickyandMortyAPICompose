@@ -114,7 +114,7 @@ fun characterItemsList(
                             characterItem(
                                 character = characterEntity,
                             ) { id ->
-                                navigationController.navigate(Routes.CharacterInfo.createRoute(id.toString()))
+                                navigationController.navigate(Routes.CharacterInfo.createRoute(id))
                             }
                         }
                     }

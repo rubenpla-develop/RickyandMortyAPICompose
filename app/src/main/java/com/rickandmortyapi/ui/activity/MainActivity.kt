@@ -57,9 +57,9 @@ class MainActivity : ComponentActivity() {
                             ),
                         ) { NavBackStackEntry ->
                             characterInfoScreen(
-                                characterId = NavBackStackEntry.arguments?.getString(
+                                characterId = NavBackStackEntry.arguments?.getInt(
                                     CHARACTER_ID_PARAM_NAME,
-                                )?.toInt(),
+                                ) ?: DEFAULT_CHARACTER_ID,
                             ) {
                                 navigationController.navigate(Routes.HomeScreen.route)
                                 // navigationController.popBackStack()
