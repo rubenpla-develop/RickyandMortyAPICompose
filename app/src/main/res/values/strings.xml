@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">Ricky and Morty API</string>
+    <string name="character_info_screen_title">Character Info</string>
+    <string name="character_info_screen_type_label">Type</string>
+    <string name="character_info_screen_gender_label">Gender</string>
+    <string name="character_info_screen_status_label">Status</string>
+    <string name="character_info_screen_species_label">Species</string>
+
+    <!-- TEST TAGS -->
+    <string name="test_tag_home_app_bar_title" translatable="false">HomeAppBarTitle</string>
+    <string name="test_tag_home_app_bar_contextual_actions" translatable="false">HomeAppBarContextualActions</string>
+    <string name="test_tag_home_app_bar" translatable="false">HomeAppBar</string>
+    <string name="test_tag_character_grid" translatable="false">CharacterGrid</string>
+    <string name="test_tag_character_item" translatable="false">CharacterItem</string>
+    <string name="test_tag_character_name" translatable="false">characterName</string>
+    <string name="test_tag_character_species" translatable="false">characterSpecies</string>
+    <string name="test_tag_character_status" translatable="false">characterStatus</string>
+    <string name="test_tag_loading_item" translatable="false">LoadingItem</string>
+    <string name="test_tag_character_details" translatable="false">profileCharacterDetails</string>
+    <string name="test_tag_character_detail_back_button" translatable="false">profileBackButton</string>
+
+    <!-- Content Descriptions -->
+    <string name="content_description_home_app_bar_title" translatable="false">homeAppBarTitle</string>
+    <string name="content_description_home_app_bar_contextual_actions" translatable="false">homeAppBarContextualActions</string>
+    <string name="content_description_character_details_screen" translatable="false">characterDetailsScreen</string>
+    <string name="content_description_character_details_screen_back_button" translatable="false">characterDetailsScreenBackButton</string>
+    <string name="content_description_personal_info_block_type_label" translatable="false">personalInfoBlockTypeLabel</string>
+    <string name="content_description_personal_info_block_type_value" translatable="false">personalInfoBlockTypeValue</string>
+    <string name="content_description_personal_info_block_gender_label" translatable="false">personalInfoBlockGenderLabel</string>
+    <string name="content_description_personal_info_block_gender_value" translatable="false">personalInfoBlockGenderValue</string>
+    <string name="content_description_personal_info_block_status_label" translatable="false">personalInfoBlockTypeLabel</string>
+    <string name="content_description_personal_info_block_status_value" translatable="false">personalInfoBlockTypeValue</string>
+    <string name="content_description_personal_info_block_species_label" translatable="false">personalInfoBlockSpeciesLabel</string>
+    <string name="content_description_personal_info_block_species_value" translatable="false">personalInfoBlockSpeciesValue</string>
+
+
+</resources>
