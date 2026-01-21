@@ -2,17 +2,17 @@ package com.rickandmortyapi.characterInfo.ui.viewmodel
 
 import androidx.lifecycle.viewModelScope
 import com.rickandmortyapi.characterInfo.domain.usecase.GetCharacterInfoUseCase
+import com.rickandmortyapi.core.di.IODispatcher
 import com.rickandmortyapi.ui.base.BaseViewModel
 import com.rickandmortyapi.ui.navigation.DEFAULT_CHARACTER_ID
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.Dispatchers
 import javax.inject.Inject
 
 @HiltViewModel
 class CharacterInfoViewModel @Inject constructor(
     private val getCharacterDetailsUseCase: GetCharacterInfoUseCase,
-    private val dispatcher: CoroutineDispatcher = Dispatchers.IO,
+    @param:IODispatcher private val dispatcher: CoroutineDispatcher,
 ) :
     BaseViewModel<CharacterInfoIntent, CharacterInfoAction, CharacterInfoState>() {
 

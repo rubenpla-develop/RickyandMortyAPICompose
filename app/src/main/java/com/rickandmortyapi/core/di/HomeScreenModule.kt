@@ -5,13 +5,14 @@ import com.rickandmortyapi.characterList.domain.repository.CharacterRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
-import dagger.hilt.components.SingletonComponent
+import dagger.hilt.android.components.ViewModelComponent
 
 @Module
-@InstallIn(SingletonComponent::class)
+@InstallIn(ViewModelComponent::class)
 object HomeScreenModule {
 
     @Provides
-    fun providesCharactersSource(characterRepository: CharacterRepository) =
+    fun providesCharactersSourceFactory(characterRepository: CharacterRepository): () -> CharactersSource = {
         CharactersSource(characterRepository)
+    }
 }
