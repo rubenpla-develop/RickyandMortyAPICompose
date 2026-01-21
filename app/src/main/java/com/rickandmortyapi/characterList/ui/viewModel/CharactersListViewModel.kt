@@ -9,7 +9,9 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
 @HiltViewModel
-class CharactersListViewModel @Inject constructor(private val charactersSource: CharactersSource) :
+class CharactersListViewModel @Inject constructor(
+    private val charactersSourceFactory: () -> CharactersSource,
+) :
     BaseViewModel<HomeIntent, HomeAction, HomeState>() {
 
     override fun createInitialState(): HomeState = HomeState.InitialState
@@ -30,7 +32,7 @@ class CharactersListViewModel @Inject constructor(private val charactersSource: 
 
     private fun getAllCharacters() {
         val characters = Pager(PagingConfig(pageSize = ApiConstants.PAGE_SIZE)) {
-            charactersSource
+            charactersSourceFactory()
         }
 
         setState(HomeState.CharactersListData(characters = characters.flow))
