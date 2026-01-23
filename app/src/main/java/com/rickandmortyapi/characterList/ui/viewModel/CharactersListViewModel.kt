@@ -33,14 +33,12 @@ class CharactersListViewModel @Inject constructor(
     override fun handleAction(action: HomeAction) {
         when (action) {
             is HomeAction.GetAllCharacters -> getAllCharacters()
-            else -> {}
         }
     }
 
     override fun mapIntentToAction(intent: HomeIntent): HomeAction {
         return when (intent) {
             is HomeIntent.AllCharacters -> HomeAction.GetAllCharacters
-            else -> HomeAction.GetAllCharacters
         }
     }
 

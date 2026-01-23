@@ -8,5 +8,5 @@ import kotlinx.coroutines.flow.Flow
 sealed class HomeState : ViewState {
 
     data object InitialState : HomeState()
-    class CharactersListData(val characters: Flow<PagingData<CharacterResultsEntity>>) : HomeState()
+    data class CharactersListData(val characters: Flow<PagingData<CharacterResultsEntity>>) : HomeState()
 }

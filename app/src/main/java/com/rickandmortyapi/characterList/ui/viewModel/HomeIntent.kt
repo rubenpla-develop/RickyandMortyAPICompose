@@ -4,5 +4,4 @@ import com.rickandmortyapi.ui.base.ViewIntent
 
 sealed class HomeIntent : ViewIntent {
     data object AllCharacters : HomeIntent()
-    data object GetFilteredCharacters : HomeIntent()
 }

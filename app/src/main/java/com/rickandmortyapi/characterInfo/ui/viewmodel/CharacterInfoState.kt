@@ -7,5 +7,6 @@ sealed class CharacterInfoState : ViewState {
 
     data object InitialState : CharacterInfoState()
     data object LoadingState : CharacterInfoState()
-    class CharacterInfoData(val characterDetail: CharacterInfoEntity?) : CharacterInfoState()
+    data class CharacterInfoData(val characterDetail: CharacterInfoEntity?) : CharacterInfoState()
+    data class ErrorState(val message: String) : CharacterInfoState()
 }
