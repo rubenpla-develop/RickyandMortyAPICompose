@@ -1,6 +1,6 @@
 package com.rickandmortyapi.remote
 
-import okio.IOException
+import java.io.IOException
 
 sealed class RemoteException(message: String) : IOException(message) {
     class ClientError(message: String) : RemoteException(message)

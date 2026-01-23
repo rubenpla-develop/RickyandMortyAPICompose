@@ -10,20 +10,21 @@ import com.rickandmortyapi.domain.entities.base.Record
 import com.rickandmortyapi.remote.RemoteException
 import javax.inject.Inject
 
-class CharacterRepositoryImpl @Inject constructor(private val dataSource: DataSource) :
-    CharacterRepository {
-
-    private val charactersMapper = CharactersMapper()
-    private val errorMapper = ErrorMapper()
+class CharacterRepositoryImpl @Inject constructor(
+    private val dataSource: DataSource,
+    private val charactersMapper: CharactersMapper,
+    private val errorMapper: ErrorMapper,
+) : CharacterRepository {
 
     override suspend fun getCharacters(nextPage: Int): Record<CharactersEntity> {
         return try {
-            dataSource.api().restApi()
-                .getCharacters(getAllCharactersRequest = GetAllCharactersRequest(nextPage)).run {
-                    charactersMapper.mapCharactersResponse(this)
-                }
+            val response =
+                dataSource.api().restApi().getCharacters(GetAllCharactersRequest(nextPage))
+            charactersMapper.mapCharactersResponse(response)
         } catch (error: RemoteException) {
-            errorMapper.mapErrorRecord(error)
+            errorMapper.mapRemoteErrorRecord(error)
+        } catch (throwable: Throwable) {
+            errorMapper.mapUnexpectedThrowableErrorRecord(throwable)
         }
     }
 }
