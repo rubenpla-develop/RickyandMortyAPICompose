@@ -2,11 +2,14 @@ package com.rickandmortyapi.characterInfo.ui.viewmodel
 
 import androidx.lifecycle.viewModelScope
 import com.rickandmortyapi.characterInfo.domain.usecase.GetCharacterInfoUseCase
+import com.rickandmortyapi.characterInfo.remote.request.GetCharacterInfoRequest
 import com.rickandmortyapi.core.di.IODispatcher
 import com.rickandmortyapi.ui.base.BaseViewModel
 import com.rickandmortyapi.ui.navigation.DEFAULT_CHARACTER_ID
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 @HiltViewModel
@@ -23,7 +26,7 @@ class CharacterInfoViewModel @Inject constructor(
     override fun handleAction(action: CharacterInfoAction) {
         when (action) {
             is CharacterInfoAction.GetCharacterInfo -> {
-                getCharacterInfo(characterId)
+                loadCharacter(characterId)
             }
         }
     }
@@ -38,13 +41,31 @@ class CharacterInfoViewModel @Inject constructor(
         characterId = id
     }
 
-    private fun getCharacterInfo(characterId: Int) {
-        getCharacterDetailsUseCase.invoke(
-            viewModelScope,
-            dispatcher,
-            GetCharacterInfoUseCase.RequestValue(characterId = characterId),
-        ) { record ->
-            setState(CharacterInfoState.CharacterInfoData(characterDetail = record?.data))
+    private fun loadCharacter(characterId: Int) {
+        viewModelScope.launch {
+            setState(CharacterInfoState.LoadingState)
+
+            val record = withContext(dispatcher) {
+                getCharacterDetailsUseCase(GetCharacterInfoRequest(characterId))
+            }
+
+            val data = record.data
+            if (data != null) {
+                setState(CharacterInfoState.CharacterInfoData(data))
+            } else {
+                val message = record.error ?: "Unknown error"
+                setState(CharacterInfoState.ErrorState(message.toString()))
+            }
         }
     }
+
+//    private fun getCharacterInfo(characterId: Int) {
+//        getCharacterDetailsUseCase.invoke(
+//            viewModelScope,
+//            dispatcher,
+//            GetCharacterInfoUseCase.RequestValue(characterId = characterId),
+//        ) { record ->
+//            setState(CharacterInfoState.CharacterInfoData(characterDetail = record?.data))
+//        }
+//    }
 }
