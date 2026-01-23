@@ -22,10 +22,11 @@ class CharactersSource @Inject constructor(private val characterRepository: Char
         return if (charactersResponse.data == null) {
             LoadResult.Error(Exception(charactersResponse.error.toString()))
         } else {
+            val isEndPaginationReached = nextPage >= charactersResponse.data.pages
             LoadResult.Page(
                 data = charactersResponse.data.characterEntities,
                 prevKey = if (nextPage == 1) null else nextPage.minus(1),
-                nextKey = nextPage.plus(1),
+                nextKey = if (isEndPaginationReached) null else nextPage.plus(1),
             )
         }
     }

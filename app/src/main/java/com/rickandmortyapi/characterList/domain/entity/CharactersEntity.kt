@@ -2,6 +2,7 @@ package com.rickandmortyapi.characterList.domain.entity
 
 data class CharactersEntity(
     val characterEntities: List<CharacterResultsEntity>,
+    val pages: Int,
 )
 
 data class CharacterResultsEntity(
