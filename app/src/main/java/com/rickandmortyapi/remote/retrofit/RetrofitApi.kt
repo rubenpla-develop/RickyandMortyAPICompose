@@ -13,7 +13,7 @@ interface RetrofitApi {
     ): CharacterListResponse
 
     @GET("character/{id}")
-    suspend fun getCharactersInfo(
+    suspend fun getCharacterInfo(
         @Path("id") id: Int,
     ): CharacterInfoResponse
 }

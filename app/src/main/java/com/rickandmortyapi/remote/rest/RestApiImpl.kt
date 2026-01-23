@@ -12,31 +12,29 @@ import javax.inject.Inject
 
 class RestApiImpl @Inject constructor(private val retrofitApi: RetrofitApi) : RestApi {
 
-    override suspend fun getCharacters(getAllCharactersRequest: GetAllCharactersRequest): CharacterListResponse {
-        return try {
-            return retrofitApi.getCharactersList(page = getAllCharactersRequest.nextPage)
-        } catch (e: HttpException) {
-            when (e.code()) {
-                in 400..499 -> throw RemoteException.ClientError(e.message())
-                in 500..599 -> throw RemoteException.ServerError(e.message())
-                else -> throw RemoteException.GenericError(e.message())
-            }
-        } catch (e: IOException) {
-            throw RemoteException.NoNetworkError(e.message ?: "Generic Error")
+    override suspend fun getCharacters(getAllCharactersRequest: GetAllCharactersRequest): CharacterListResponse =
+        safeApiCall {
+            retrofitApi.getCharactersList(page = getAllCharactersRequest.nextPage)
         }
-    }
 
-    override suspend fun getCharacterInfo(getCharacterInfoRequest: GetCharacterInfoRequest): CharacterInfoResponse {
+    override suspend fun getCharacterInfo(getCharacterInfoRequest: GetCharacterInfoRequest): CharacterInfoResponse =
+        safeApiCall {
+            retrofitApi.getCharacterInfo(getCharacterInfoRequest.id)
+        }
+
+    private suspend fun <T> safeApiCall(apiCall: suspend () -> T): T {
         return try {
-            return retrofitApi.getCharactersInfo(id = getCharacterInfoRequest.id)
-        } catch (e: HttpException) {
-            when (e.code()) {
-                in 400..499 -> throw RemoteException.ClientError(e.message())
-                in 500..599 -> throw RemoteException.ServerError(e.message())
-                else -> throw RemoteException.GenericError(e.message())
+            apiCall()
+        } catch (httpException: HttpException) {
+            throw when (httpException.code()) {
+                in 400..499 -> RemoteException.ClientError(httpException.message())
+                in 500..599 -> RemoteException.ServerError(httpException.message())
+                else -> RemoteException.GenericError(httpException.message())
             }
-        } catch (e: IOException) {
-            throw RemoteException.NoNetworkError(e.message ?: "Generic Error")
+        } catch (ioError: IOException) {
+            throw RemoteException.NoNetworkError(ioError.message ?: "Network error")
+        } catch (throwable: Throwable) {
+            throw RemoteException.GenericError(throwable.message ?: "Unknown error")
         }
     }
 }
