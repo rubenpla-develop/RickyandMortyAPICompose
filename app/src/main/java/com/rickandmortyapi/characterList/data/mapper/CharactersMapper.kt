@@ -9,7 +9,10 @@ class CharactersMapper {
 
     fun mapCharactersResponse(charactersResponse: CharacterListResponse): Record<CharactersEntity> {
         return Record(
-            CharactersEntity(charactersResponse.results.toEntity()),
+            CharactersEntity(
+                charactersResponse.results.toEntity(),
+                pages = charactersResponse.info.pages,
+            ),
             null,
         )
     }

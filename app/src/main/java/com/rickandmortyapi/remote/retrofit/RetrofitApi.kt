@@ -9,7 +9,7 @@ import retrofit2.http.Query
 interface RetrofitApi {
     @GET("character")
     suspend fun getCharactersList(
-        @Query("page") offset: Int,
+        @Query("page") page: Int,
     ): CharacterListResponse
 
     @GET("character/{id}")

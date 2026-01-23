@@ -8,16 +8,21 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Scaffold
@@ -25,6 +30,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -98,6 +104,39 @@ fun characterItemsList(
         is HomeState.CharactersListData -> {
             val characterItems =
                 (uiState.value as HomeState.CharactersListData).characters.collectAsLazyPagingItems()
+            when (val refreshState = characterItems.loadState.refresh) {
+                is LoadState.Loading -> {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(top = paddingValues.calculateTopPadding()),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        loadingItem()
+                    }
+                    return
+                }
+
+                is LoadState.Error -> {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(top = paddingValues.calculateTopPadding()),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(text = refreshState.error.message ?: "Error loading characters")
+                            Button(onClick = { characterItems.retry() }) {
+                                Text("Retry")
+                            }
+                        }
+                    }
+                    return
+                }
+
+                else -> Unit
+            }
+
             LazyVerticalGrid(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -109,32 +148,41 @@ fun characterItemsList(
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 items(characterItems.itemCount) { itemIndex ->
-                    characterItems[itemIndex]?.let {
-                        characterItems[itemIndex]?.let { characterEntity ->
-                            characterItem(
-                                character = characterEntity,
-                            ) { id ->
-                                navigationController.navigate(Routes.CharacterInfo.createRoute(id))
-                            }
+                    val item = characterItems[itemIndex]
+                    if (item != null) {
+                        characterItem(character = item) { id ->
+                            navigationController.navigate(Routes.CharacterInfo.createRoute(id))
                         }
+                    } else {
+                        loadingItem()
                     }
                 }
 
-                characterItems.apply {
-                    when {
-                        loadState.refresh is LoadState.Loading -> {
-                            item { loadingItem() }
-                            item { loadingItem() }
+                // ✅ APPEND como footer
+                when (val appendState = characterItems.loadState.append) {
+                    is LoadState.Loading -> {
+                        item(span = { GridItemSpan(maxLineSpan) }) {
+                            loadingItem()
                         }
-
-                        loadState.append is LoadState.Loading -> {
-                            item { loadingItem() }
-                            item { loadingItem() }
-                        }
-
-                        loadState.refresh is LoadState.Error -> {}
-                        loadState.append is LoadState.Error -> {}
                     }
+
+                    is LoadState.Error -> {
+                        item(span = { GridItemSpan(maxLineSpan) }) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(16.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                Text(text = appendState.error.message ?: "Error loading more")
+                                Button(onClick = { characterItems.retry() }) {
+                                    Text("Retry")
+                                }
+                            }
+                        }
+                    }
+
+                    else -> Unit
                 }
             }
         }

@@ -1,7 +1,9 @@
 package com.rickandmortyapi.characterList.ui.viewModel
 
+import androidx.lifecycle.viewModelScope
 import androidx.paging.Pager
 import androidx.paging.PagingConfig
+import androidx.paging.cachedIn
 import com.rickandmortyapi.characterList.domain.CharactersSource
 import com.rickandmortyapi.remote.ApiConstants
 import com.rickandmortyapi.ui.base.BaseViewModel
@@ -13,6 +15,18 @@ class CharactersListViewModel @Inject constructor(
     private val charactersSourceFactory: () -> CharactersSource,
 ) :
     BaseViewModel<HomeIntent, HomeAction, HomeState>() {
+
+    val characters = Pager(
+        config = PagingConfig(
+            pageSize = ApiConstants.PAGE_SIZE,
+            initialLoadSize = ApiConstants.PAGE_SIZE * 2,
+            prefetchDistance = ApiConstants.PAGE_SIZE,
+            enablePlaceholders = false,
+        ),
+    ) {
+        charactersSourceFactory()
+    }.flow
+        .cachedIn(viewModelScope)
 
     override fun createInitialState(): HomeState = HomeState.InitialState
 
@@ -31,10 +45,6 @@ class CharactersListViewModel @Inject constructor(
     }
 
     private fun getAllCharacters() {
-        val characters = Pager(PagingConfig(pageSize = ApiConstants.PAGE_SIZE)) {
-            charactersSourceFactory()
-        }
-
-        setState(HomeState.CharactersListData(characters = characters.flow))
+        setState(HomeState.CharactersListData(characters = characters))
     }
 }

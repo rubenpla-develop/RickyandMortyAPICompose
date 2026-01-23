@@ -14,7 +14,7 @@ class RestApiImpl @Inject constructor(private val retrofitApi: RetrofitApi) : Re
 
     override suspend fun getCharacters(getAllCharactersRequest: GetAllCharactersRequest): CharacterListResponse {
         return try {
-            return retrofitApi.getCharactersList(offset = getAllCharactersRequest.nextPage)
+            return retrofitApi.getCharactersList(page = getAllCharactersRequest.nextPage)
         } catch (e: HttpException) {
             when (e.code()) {
                 in 400..499 -> throw RemoteException.ClientError(e.message())
