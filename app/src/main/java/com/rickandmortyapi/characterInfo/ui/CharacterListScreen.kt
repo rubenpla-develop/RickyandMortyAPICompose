@@ -103,6 +103,8 @@ fun characterDetailScreen(
                 characterDetail,
             )
         }
+
+        is CharacterInfoState.ErrorState -> TODO()
     }
 }
 

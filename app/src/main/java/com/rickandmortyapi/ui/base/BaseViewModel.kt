@@ -13,7 +13,7 @@ abstract class BaseViewModel<INTENT : ViewIntent, ACTION : ViewAction, STATE : V
         handleAction(mapIntentToAction(intent = intent))
     }
 
-    fun setState(state: STATE) {
+    protected fun setState(state: STATE) {
         _state.value = state
     }
 
