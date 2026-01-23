@@ -2,6 +2,8 @@ package com.rickandmortyapi.core.di
 
 import com.rickandmortyapi.data.DataSource
 import com.rickandmortyapi.data.DataSourceImpl
+import com.rickandmortyapi.remote.NetworkManager
+import com.rickandmortyapi.remote.NetworkManagerImpl
 import com.rickandmortyapi.remote.rest.RestApi
 import com.rickandmortyapi.remote.rest.RestApiImpl
 import com.rickandmortyapi.remote.retrofit.RetrofitApi
@@ -16,8 +18,10 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object AppModule {
 
-//    @Provides
-//    fun providesContext(@ApplicationContext context: Context) = context
+    @Provides
+    @Singleton
+    fun providesNetworkManager(restApi: RestApi): NetworkManager =
+        NetworkManagerImpl(restApi = restApi)
 
     @Singleton
     @Provides
@@ -25,7 +29,8 @@ object AppModule {
 
     @Singleton
     @Provides
-    fun providesDataSource(restApi: RestApi): DataSource = DataSourceImpl(restApi = restApi)
+    fun providesDataSource(networkManager: NetworkManager): DataSource =
+        DataSourceImpl(networkManager = networkManager)
 
     @Provides
     @Singleton

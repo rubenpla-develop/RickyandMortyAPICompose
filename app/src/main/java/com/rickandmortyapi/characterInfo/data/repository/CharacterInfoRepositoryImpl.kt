@@ -10,11 +10,12 @@ import com.rickandmortyapi.domain.entities.base.Record
 import com.rickandmortyapi.remote.RemoteException
 import javax.inject.Inject
 
-class CharacterInfoRepositoryImpl @Inject constructor(private val dataSource: DataSource) :
+class CharacterInfoRepositoryImpl @Inject constructor(
+    private val dataSource: DataSource,
+    private val characterDetailMapper: CharacterInfoMapper,
+    private val errorMapper: ErrorMapper,
+) :
     CharacterInfoRepository {
-
-    private val characterDetailMapper = CharacterInfoMapper()
-    private val errorMapper = ErrorMapper()
 
     override suspend fun getCharacterInfo(characterId: Int): Record<CharacterInfoEntity> {
         return try {
@@ -22,7 +23,9 @@ class CharacterInfoRepositoryImpl @Inject constructor(private val dataSource: Da
                 characterDetailMapper.mapCharacterDetailResponse(this)
             }
         } catch (remoteException: RemoteException) {
-            errorMapper.mapErrorRecord(remoteException)
+            errorMapper.mapRemoteErrorRecord(remoteException)
+        } catch (throwable: Throwable) {
+            errorMapper.mapUnexpectedThrowableErrorRecord(throwable)
         }
     }
 }
