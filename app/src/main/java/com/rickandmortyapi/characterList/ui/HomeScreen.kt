@@ -57,6 +57,10 @@ import com.rickandmortyapi.characterList.ui.viewModel.HomeState
 import com.rickandmortyapi.ui.common.homeAppBar
 import com.rickandmortyapi.ui.common.loadingItem
 import com.rickandmortyapi.ui.navigation.Routes
+import com.rickandmortyapi.ui.testtags.TestTags.CHARACTER_GRID
+import com.rickandmortyapi.ui.testtags.TestTags.CHARACTER_ITEM
+import com.rickandmortyapi.ui.testtags.TestTags.CHARACTER_NAME
+import com.rickandmortyapi.ui.testtags.TestTags.CHARACTER_STATUS
 import com.rickandmortyapi.ui.theme.PurpleGrey40
 import com.rickandmortyapi.ui.theme.rickAndMortyTheme
 import kotlinx.coroutines.flow.flowOf
@@ -158,7 +162,7 @@ fun characterItemsList(
                     .fillMaxHeight()
                     .padding(top = paddingValues.calculateTopPadding())
                     .background(color = PurpleGrey40)
-                    .testTag(stringResource(R.string.test_tag_character_grid)),
+                    .testTag(CHARACTER_GRID),
                 columns = GridCells.Fixed(2),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
@@ -221,7 +225,7 @@ fun characterItem(
                 Log.i("characterItem", "Character with id ${character.id} clicked")
                 onCharacterClicked(character.id)
             }
-            .testTag(stringResource(R.string.test_tag_character_item)),
+            .testTag(CHARACTER_ITEM),
     ) {
         ConstraintLayout {
             val (
@@ -297,7 +301,7 @@ fun characterItem(
                         top.linkTo(spacerTop.bottom)
                         start.linkTo(spacerStart.end)
                     }
-                    .testTag(stringResource(R.string.test_tag_character_name)),
+                    .testTag(CHARACTER_NAME),
             )
             Text(
                 text = character.status,
@@ -311,7 +315,7 @@ fun characterItem(
                         bottom.linkTo(spacerBottom.top)
                         start.linkTo(spacerStart.end)
                     }
-                    .testTag(stringResource(R.string.test_tag_character_status)),
+                    .testTag(CHARACTER_STATUS),
             )
 
             Text(

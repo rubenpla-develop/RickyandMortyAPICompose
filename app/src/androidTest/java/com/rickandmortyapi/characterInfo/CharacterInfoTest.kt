@@ -18,6 +18,9 @@ import com.rickandmortyapi.characterInfo.ui.viewmodel.CharacterInfoIntent
 import com.rickandmortyapi.characterInfo.ui.viewmodel.CharacterInfoState
 import com.rickandmortyapi.characterInfo.ui.viewmodel.CharacterInfoViewModel
 import com.rickandmortyapi.ui.navigation.Routes
+import com.rickandmortyapi.ui.testtags.TestTags.CHARACTER_DETAILS
+import com.rickandmortyapi.ui.testtags.TestTags.CHARACTER_DETAIL_BACK_BUTTON
+import com.rickandmortyapi.ui.testtags.TestTags.HOME_APP_BAR_TITLE
 import com.rickandmortyapi.ui.theme.rickAndMortyTheme
 import com.rickandmortyapi.utils.CharactersFakeData
 import com.rickandmortyapi.utils.ComposeIdlingResource
@@ -78,7 +81,7 @@ class CharacterInfoTest {
         }
 
         composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithTag(context.getString(R.string.test_tag_home_app_bar_title)).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(HOME_APP_BAR_TITLE).assertIsDisplayed()
     }
 
     @Test
@@ -114,7 +117,7 @@ class CharacterInfoTest {
         }
 
         composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithTag(context.getString(R.string.test_tag_character_details)).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(CHARACTER_DETAILS).assertIsDisplayed()
         composeTestRule.onNodeWithContentDescription(context.getString(R.string.content_description_personal_info_block_type_value))
         composeTestRule.onNodeWithContentDescription(context.getString(R.string.content_description_personal_info_block_gender_value))
         composeTestRule.onNodeWithContentDescription(context.getString(R.string.content_description_personal_info_block_status_value))
@@ -141,7 +144,7 @@ class CharacterInfoTest {
         }
 
         composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithTag(context.getString(R.string.test_tag_character_detail_back_button)).performClick()
+        composeTestRule.onNodeWithTag(CHARACTER_DETAIL_BACK_BUTTON).performClick()
         verify { mockNavController.navigate(expectedRoute) }
     }
 }

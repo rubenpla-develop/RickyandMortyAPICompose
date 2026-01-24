@@ -9,9 +9,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.rickandmortyapi.R
+import com.rickandmortyapi.ui.testtags.TestTags.LOADING_ITEM
 import com.rickandmortyapi.ui.theme.PinkA400
 
 @SuppressLint("ComposableNaming")
@@ -23,7 +22,7 @@ fun loadingItem() {
             .padding(16.dp)
             .wrapContentSize(Alignment.Center)
             .testTag(
-                stringResource(R.string.test_tag_loading_item),
+                LOADING_ITEM,
             ),
         color = PinkA400,
     )

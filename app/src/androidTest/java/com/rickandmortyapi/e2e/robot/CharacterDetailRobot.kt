@@ -7,6 +7,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.rules.ActivityScenarioRule
 import com.rickandmortyapi.ui.activity.MainActivity
+import com.rickandmortyapi.ui.testtags.TestTags.CHARACTER_DETAILS
+import com.rickandmortyapi.ui.testtags.TestTags.CHARACTER_DETAIL_BACK_BUTTON
 
 class CharacterDetailRobot(
     private val rule: AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActivity>,
@@ -19,12 +21,12 @@ class CharacterDetailRobot(
     }
 
     fun verifyProfileVisible(): CharacterDetailRobot {
-        rule.onNodeWithTag("profileCharacterDetails").assertIsDisplayed()
+        rule.onNodeWithTag(CHARACTER_DETAILS).assertIsDisplayed()
         return this
     }
 
     fun clickBackButton(): CharacterDetailRobot {
-        rule.onNodeWithTag("profileBackButton").performClick()
+        rule.onNodeWithTag(CHARACTER_DETAIL_BACK_BUTTON).performClick()
         return this
     }
 }

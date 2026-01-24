@@ -48,6 +48,8 @@ import com.rickandmortyapi.characterInfo.ui.viewmodel.CharacterInfoViewModel
 import com.rickandmortyapi.ui.common.homeAppBar
 import com.rickandmortyapi.ui.common.loadingItem
 import com.rickandmortyapi.ui.navigation.DEFAULT_CHARACTER_ID
+import com.rickandmortyapi.ui.testtags.TestTags.CHARACTER_DETAILS
+import com.rickandmortyapi.ui.testtags.TestTags.CHARACTER_DETAIL_BACK_BUTTON
 import com.rickandmortyapi.ui.theme.PinkA400
 import com.rickandmortyapi.ui.theme.White
 
@@ -172,7 +174,7 @@ fun characterDetails(
                     start.linkTo(parent.start)
                     end.linkTo(parent.end)
                 }
-                .testTag(stringResource(R.string.test_tag_character_details)),
+                .testTag(CHARACTER_DETAILS),
         ) {
             mainHeader(characterDetail)
             personalInfoBlock(characterDetail)
@@ -188,7 +190,7 @@ fun characterDetails(
                     start.linkTo(parent.start, margin = 16.dp)
                     top.linkTo(characterDetailsView.top, margin = 128.dp)
                 }
-                .testTag(stringResource(R.string.test_tag_character_detail_back_button)),
+                .testTag(CHARACTER_DETAIL_BACK_BUTTON),
         ) {
             Icon(
                 imageVector = Icons.Filled.ArrowBack,

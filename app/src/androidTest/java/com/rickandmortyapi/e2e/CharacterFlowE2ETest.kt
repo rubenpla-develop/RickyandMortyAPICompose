@@ -6,8 +6,8 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.rickandmortyapi.R
 import com.rickandmortyapi.ui.activity.MainActivity
+import com.rickandmortyapi.ui.testtags.TestTags.HOME_APP_BAR_TITLE
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -22,6 +22,6 @@ class CharacterFlowE2ETest {
 
     @Test
     fun when_app_launches_home_screen_should_be_visible() {
-        composeTestRule.onNodeWithTag(context.getString(R.string.test_tag_home_app_bar_title)).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(HOME_APP_BAR_TITLE).assertIsDisplayed()
     }
 }
