@@ -13,7 +13,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.rickandmortyapi.characterInfo.ui.characterInfoScreen
+import com.rickandmortyapi.characterInfo.ui.characterInfoRoute
 import com.rickandmortyapi.characterList.ui.homeRoute
 import com.rickandmortyapi.ui.navigation.CHARACTER_ID_PARAM_NAME
 import com.rickandmortyapi.ui.navigation.DEFAULT_CHARACTER_ID
@@ -52,14 +52,12 @@ class MainActivity : ComponentActivity() {
                                 },
                             ),
                         ) { navBackStackEntry ->
-                            characterInfoScreen(
+                            characterInfoRoute(
+                                navController = navigationController,
                                 characterId = navBackStackEntry.arguments?.getInt(
                                     CHARACTER_ID_PARAM_NAME,
                                 ) ?: DEFAULT_CHARACTER_ID,
-                            ) {
-                                navigationController.navigate(Routes.HomeScreen.route)
-                                // navigationController.popBackStack()
-                            }
+                            )
                         }
                     }
                 }
