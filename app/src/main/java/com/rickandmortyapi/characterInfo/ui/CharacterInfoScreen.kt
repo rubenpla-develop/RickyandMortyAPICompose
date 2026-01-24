@@ -25,7 +25,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -38,6 +37,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavHostController
 import com.rickandmortyapi.R
 import com.rickandmortyapi.characterInfo.domain.entity.CharacterInfoEntity
 import com.rickandmortyapi.characterInfo.ui.compose.mainHeader
@@ -47,7 +48,6 @@ import com.rickandmortyapi.characterInfo.ui.viewmodel.CharacterInfoState
 import com.rickandmortyapi.characterInfo.ui.viewmodel.CharacterInfoViewModel
 import com.rickandmortyapi.ui.common.homeAppBar
 import com.rickandmortyapi.ui.common.loadingItem
-import com.rickandmortyapi.ui.navigation.DEFAULT_CHARACTER_ID
 import com.rickandmortyapi.ui.testtags.TestTags.CHARACTER_DETAILS
 import com.rickandmortyapi.ui.testtags.TestTags.CHARACTER_DETAIL_BACK_BUTTON
 import com.rickandmortyapi.ui.theme.PinkA400
@@ -55,9 +55,34 @@ import com.rickandmortyapi.ui.theme.White
 
 @SuppressLint("ComposableNaming")
 @Composable
+fun characterInfoRoute(
+    characterId: Int,
+    navController: NavHostController,
+    viewModel: CharacterInfoViewModel = hiltViewModel(),
+) {
+    LaunchedEffect(characterId) {
+        viewModel.setCharacterId(characterId)
+        viewModel.dispatchIntent(CharacterInfoIntent.CharacterInfo)
+    }
+
+    val uiState = viewModel.state.collectAsStateWithLifecycle()
+
+    characterInfoScreen(
+        uiState = uiState.value,
+        onBackButtonPressed = { navController.popBackStack() },
+        onRetry = {
+            viewModel.setCharacterId(characterId)
+            viewModel.dispatchIntent(CharacterInfoIntent.CharacterInfo)
+        },
+    )
+}
+
+@SuppressLint("ComposableNaming")
+@Composable
 fun characterInfoScreen(
-    characterId: Int?,
+    uiState: CharacterInfoState,
     onBackButtonPressed: () -> Unit,
+    onRetry: () -> Unit,
 ) {
     Scaffold(
         topBar = {
@@ -69,9 +94,10 @@ fun characterInfoScreen(
         },
         content = { innerPadding ->
             characterDetailScreen(
-                characterId = characterId ?: DEFAULT_CHARACTER_ID,
+                uiState = uiState,
                 onBackButtonPressed = onBackButtonPressed,
                 paddingValues = innerPadding,
+                onRetry = onRetry,
             )
         },
     )
@@ -81,30 +107,19 @@ fun characterInfoScreen(
 @Composable
 fun characterDetailScreen(
     paddingValues: PaddingValues,
-    viewModel: CharacterInfoViewModel = hiltViewModel(),
-    characterId: Int,
+    uiState: CharacterInfoState,
     onBackButtonPressed: () -> Unit,
+    onRetry: () -> Unit,
 ) {
-    LaunchedEffect(Unit) {
-        viewModel.setCharacterId(characterId)
-        viewModel.dispatchIntent(CharacterInfoIntent.CharacterInfo)
-    }
+    when (uiState) {
+        is CharacterInfoState.InitialState -> Unit
 
-    val uiState = viewModel.state.collectAsState()
-
-    when (uiState.value) {
-        is CharacterInfoState.InitialState -> {
-            Log.i("CharacterDetail", "InitialState")
+        is CharacterInfoState.LoadingState -> {
             loadingItem()
         }
 
-        is CharacterInfoState.LoadingState -> {
-            Log.i("CharacterDetail", "LoadingState")
-        }
-
         is CharacterInfoState.CharacterInfoData -> {
-            val characterDetail =
-                (uiState.value as CharacterInfoState.CharacterInfoData).characterDetail
+            val characterDetail = uiState.characterDetail
 
             drawCharacterInfo(
                 paddingValues,
@@ -115,14 +130,13 @@ fun characterDetailScreen(
 
         is CharacterInfoState.ErrorState -> {
             Log.e("CharacterDetail", "ErrorState")
-            val state = (uiState.value as CharacterInfoState.ErrorState)
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Text(text = state.message)
+                    Text(text = uiState.message)
                     Spacer(Modifier.height(12.dp))
                     Button(
                         onClick = {
-                            viewModel.dispatchIntent(CharacterInfoIntent.CharacterInfo)
+                            onRetry()
                         },
                     ) {
                         Text("Retry")
@@ -204,7 +218,29 @@ fun characterDetails(
 @SuppressLint("ComposableNaming")
 @Preview(showBackground = true)
 @Composable
-fun employeeDetailPreview() {
+fun characterInfoPreviewLoading() {
+    characterInfoScreen(
+        uiState = CharacterInfoState.LoadingState,
+        onBackButtonPressed = {},
+        onRetry = {},
+    )
+}
+
+@SuppressLint("ComposableNaming")
+@Preview(showBackground = true)
+@Composable
+fun characterInfoPreviewError() {
+    characterInfoScreen(
+        uiState = CharacterInfoState.ErrorState("Network error"),
+        onBackButtonPressed = {},
+        onRetry = {},
+    )
+}
+
+@SuppressLint("ComposableNaming")
+@Preview(showBackground = true)
+@Composable
+fun characterInfoPreview() {
     drawCharacterInfo(
         paddingValues = PaddingValues(0.dp),
         onBackButtonPressed = {},

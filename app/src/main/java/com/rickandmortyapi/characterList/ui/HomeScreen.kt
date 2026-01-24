@@ -1,7 +1,6 @@
 package com.rickandmortyapi.characterList.ui
 
 import android.annotation.SuppressLint
-import android.util.Log
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -29,7 +28,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,17 +35,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.paging.LoadState
 import androidx.paging.PagingData
 import androidx.paging.compose.collectAsLazyPagingItems
-import coil.compose.rememberAsyncImagePainter
+import coil.compose.SubcomposeAsyncImage
 import coil.request.ImageRequest
 import com.rickandmortyapi.R
 import com.rickandmortyapi.characterList.domain.entity.CharacterResultsEntity
@@ -75,7 +75,7 @@ fun homeRoute(
         viewModel.dispatchIntent(HomeIntent.AllCharacters)
     }
 
-    val uiState = viewModel.state.collectAsState()
+    val uiState = viewModel.state.collectAsStateWithLifecycle()
 
     homeScreen(
         uiState = uiState.value,
@@ -117,9 +117,7 @@ fun characterItemsList(
     onCharacterClicked: (Int) -> Unit,
 ) {
     when (uiState) {
-        is HomeState.InitialState -> {
-            Log.d("HomeScreen", "InitialState")
-        }
+        is HomeState.InitialState -> Unit
         is HomeState.CharactersListData -> {
             val characterItems =
                 uiState.characters.collectAsLazyPagingItems()
@@ -153,54 +151,52 @@ fun characterItemsList(
                     return
                 }
 
-                else -> Unit
-            }
-
-            LazyVerticalGrid(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .fillMaxHeight()
-                    .padding(top = paddingValues.calculateTopPadding())
-                    .background(color = PurpleGrey40)
-                    .testTag(CHARACTER_GRID),
-                columns = GridCells.Fixed(2),
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                items(characterItems.itemCount) { itemIndex ->
-                    val item = characterItems[itemIndex]
-                    if (item != null) {
-                        characterItem(character = item) { id ->
-                            onCharacterClicked(id)
-                        }
-                    } else {
-                        loadingItem()
-                    }
-                }
-
-                when (val appendState = characterItems.loadState.append) {
-                    is LoadState.Loading -> {
-                        item(span = { GridItemSpan(maxLineSpan) }) {
+                else -> LazyVerticalGrid(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .fillMaxHeight()
+                        .padding(top = paddingValues.calculateTopPadding())
+                        .background(color = PurpleGrey40)
+                        .testTag(CHARACTER_GRID),
+                    columns = GridCells.Fixed(2),
+                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
+                    items(characterItems.itemCount) { itemIndex ->
+                        val item = characterItems[itemIndex]
+                        if (item != null) {
+                            characterItem(character = item) { id ->
+                                onCharacterClicked(id)
+                            }
+                        } else {
                             loadingItem()
                         }
                     }
 
-                    is LoadState.Error -> {
-                        item(span = { GridItemSpan(maxLineSpan) }) {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(16.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally,
-                            ) {
-                                Text(text = appendState.error.message ?: "Error loading more")
-                                Button(onClick = { characterItems.retry() }) {
-                                    Text("Retry")
+                    when (val appendState = characterItems.loadState.append) {
+                        is LoadState.Loading -> {
+                            item(span = { GridItemSpan(maxLineSpan) }) {
+                                loadingItem()
+                            }
+                        }
+
+                        is LoadState.Error -> {
+                            item(span = { GridItemSpan(maxLineSpan) }) {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(16.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                ) {
+                                    Text(text = appendState.error.message ?: "Error loading more")
+                                    Button(onClick = { characterItems.retry() }) {
+                                        Text("Retry")
+                                    }
                                 }
                             }
                         }
-                    }
 
-                    else -> Unit
+                        else -> Unit
+                    }
                 }
             }
         }
@@ -222,7 +218,6 @@ fun characterItem(
             .height(200.dp)
             .fillMaxWidth()
             .clickable {
-                Log.i("characterItem", "Character with id ${character.id} clicked")
                 onCharacterClicked(character.id)
             }
             .testTag(CHARACTER_ITEM),
@@ -233,14 +228,11 @@ fun characterItem(
                 spacerBottom, spacerEnd,
             ) = createRefs()
 
-            Image(
-                painter = rememberAsyncImagePainter(
-                    ImageRequest.Builder(LocalContext.current).data(data = character.image)
-                        .apply(block = fun ImageRequest.Builder.() {
-                            placeholder(R.drawable.item_place_holder)
-                            error(R.drawable.item_place_holder_error)
-                        }).build(),
-                ),
+            SubcomposeAsyncImage(
+                model = ImageRequest.Builder(LocalContext.current)
+                    .data(character.image)
+                    .crossfade(true)
+                    .build(),
                 contentDescription = "Avatar",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
@@ -251,6 +243,22 @@ fun characterItem(
                         start.linkTo(parent.start)
                         end.linkTo(parent.end)
                     },
+                loading = {
+                    Image(
+                        painter = painterResource(R.drawable.item_place_holder),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                },
+                error = {
+                    Image(
+                        painter = painterResource(R.drawable.item_place_holder_error),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                },
             )
 
             Spacer(
