@@ -44,8 +44,8 @@ import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
-import androidx.navigation.compose.rememberNavController
 import androidx.paging.LoadState
+import androidx.paging.PagingData
 import androidx.paging.compose.collectAsLazyPagingItems
 import coil.compose.rememberAsyncImagePainter
 import coil.request.ImageRequest
@@ -59,12 +59,33 @@ import com.rickandmortyapi.ui.common.loadingItem
 import com.rickandmortyapi.ui.navigation.Routes
 import com.rickandmortyapi.ui.theme.PurpleGrey40
 import com.rickandmortyapi.ui.theme.rickAndMortyTheme
+import kotlinx.coroutines.flow.flowOf
+
+@SuppressLint("ComposableNaming")
+@Composable
+fun homeRoute(
+    navigationController: NavHostController,
+    viewModel: CharactersListViewModel = hiltViewModel(),
+) {
+    LaunchedEffect(Unit) {
+        viewModel.dispatchIntent(HomeIntent.AllCharacters)
+    }
+
+    val uiState = viewModel.state.collectAsState()
+
+    homeScreen(
+        uiState = uiState.value,
+        onCharacterClicked = { id ->
+            navigationController.navigate(Routes.CharacterInfo.createRoute(id))
+        },
+    )
+}
 
 @SuppressLint("ComposableNaming")
 @Composable
 fun homeScreen(
-    viewModel: CharactersListViewModel = hiltViewModel(),
-    navigationController: NavHostController,
+    uiState: HomeState,
+    onCharacterClicked: (Int) -> Unit,
 ) {
     Scaffold(
         topBar = {
@@ -77,8 +98,8 @@ fun homeScreen(
         content = { innerPadding ->
             characterItemsList(
                 paddingValues = innerPadding,
-                viewModel = viewModel,
-                navigationController = navigationController,
+                uiState = uiState,
+                onCharacterClicked = onCharacterClicked,
             )
         },
     )
@@ -87,23 +108,17 @@ fun homeScreen(
 @SuppressLint("ComposableNaming")
 @Composable
 fun characterItemsList(
-    viewModel: CharactersListViewModel,
+    uiState: HomeState,
     paddingValues: PaddingValues,
-    navigationController: NavHostController,
+    onCharacterClicked: (Int) -> Unit,
 ) {
-    LaunchedEffect(Unit) {
-        viewModel.dispatchIntent(HomeIntent.AllCharacters)
-    }
-
-    val uiState = viewModel.state.collectAsState()
-
-    when (uiState.value) {
+    when (uiState) {
         is HomeState.InitialState -> {
             Log.d("HomeScreen", "InitialState")
         }
         is HomeState.CharactersListData -> {
             val characterItems =
-                (uiState.value as HomeState.CharactersListData).characters.collectAsLazyPagingItems()
+                uiState.characters.collectAsLazyPagingItems()
             when (val refreshState = characterItems.loadState.refresh) {
                 is LoadState.Loading -> {
                     Box(
@@ -151,14 +166,13 @@ fun characterItemsList(
                     val item = characterItems[itemIndex]
                     if (item != null) {
                         characterItem(character = item) { id ->
-                            navigationController.navigate(Routes.CharacterInfo.createRoute(id))
+                            onCharacterClicked(id)
                         }
                     } else {
                         loadingItem()
                     }
                 }
 
-                // ✅ APPEND como footer
                 when (val appendState = characterItems.loadState.append) {
                     is LoadState.Loading -> {
                         item(span = { GridItemSpan(maxLineSpan) }) {
@@ -320,11 +334,32 @@ fun characterItem(
 @SuppressLint("ComposableNaming")
 @Preview(showBackground = true)
 @Composable
-fun homeScreenPreview() {
+fun homeRoutePreview() {
+    val fakeCharacters = listOf(
+        CharacterResultsEntity(
+            id = 1,
+            name = "Rick Sanchez",
+            species = "Human",
+            status = "Alive",
+            image = "https://rickandmortyapi.com/api/character/avatar/20.jpeg",
+        ),
+        CharacterResultsEntity(
+            id = 2,
+            name = "Morty Smith",
+            species = "Human",
+            status = "Alive",
+            image = "https://rickandmortyapi.com/api/character/avatar/20.jpeg",
+        ),
+    )
+
+    val fakeState = HomeState.CharactersListData(
+        characters = flowOf(PagingData.from(fakeCharacters)),
+    )
+
     rickAndMortyTheme {
         homeScreen(
-            viewModel = hiltViewModel(),
-            navigationController = rememberNavController(),
+            uiState = fakeState,
+            onCharacterClicked = {},
         )
     }
 }

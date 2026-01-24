@@ -11,7 +11,7 @@ import androidx.navigation.NavHostController
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
 import com.rickandmortyapi.R
-import com.rickandmortyapi.characterList.ui.homeScreen
+import com.rickandmortyapi.characterList.ui.homeRoute
 import com.rickandmortyapi.characterList.ui.viewModel.CharactersListViewModel
 import com.rickandmortyapi.characterList.ui.viewModel.HomeIntent
 import com.rickandmortyapi.characterList.ui.viewModel.HomeState
@@ -67,7 +67,7 @@ class HomeScreenTest {
 
         composeTestRule.setContent {
             rickAndMortyTheme {
-                homeScreen(
+                homeRoute(
                     navigationController = navController,
                     viewModel = characterListViewModel,
                 )
@@ -89,7 +89,7 @@ class HomeScreenTest {
 
         composeTestRule.setContent {
             rickAndMortyTheme {
-                homeScreen(
+                homeRoute(
                     navigationController = mockNavController,
                     viewModel = characterListViewModel,
                 )
@@ -111,7 +111,7 @@ class HomeScreenTest {
 
         composeTestRule.setContent {
             rickAndMortyTheme {
-                homeScreen(
+                homeRoute(
                     navigationController = mockNavController,
                     viewModel = characterListViewModel,
                 )
@@ -141,7 +141,7 @@ class HomeScreenTest {
 
         composeTestRule.setContent {
             rickAndMortyTheme {
-                homeScreen(
+                homeRoute(
                     navigationController = mockNavController,
                     viewModel = characterListViewModel,
                 )
@@ -166,7 +166,7 @@ class HomeScreenTest {
 
         composeTestRule.setContent {
             rickAndMortyTheme {
-                homeScreen(
+                homeRoute(
                     navigationController = mockNavController,
                     viewModel = characterListViewModel,
                 )
