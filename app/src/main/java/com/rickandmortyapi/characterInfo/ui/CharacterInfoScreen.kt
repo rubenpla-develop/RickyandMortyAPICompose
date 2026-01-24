@@ -48,6 +48,7 @@ import com.rickandmortyapi.characterInfo.ui.viewmodel.CharacterInfoState
 import com.rickandmortyapi.characterInfo.ui.viewmodel.CharacterInfoViewModel
 import com.rickandmortyapi.ui.common.homeAppBar
 import com.rickandmortyapi.ui.common.loadingItem
+import com.rickandmortyapi.ui.navigation.Routes
 import com.rickandmortyapi.ui.testtags.TestTags.CHARACTER_DETAILS
 import com.rickandmortyapi.ui.testtags.TestTags.CHARACTER_DETAIL_BACK_BUTTON
 import com.rickandmortyapi.ui.theme.PinkA400
@@ -69,7 +70,14 @@ fun characterInfoRoute(
 
     characterInfoScreen(
         uiState = uiState.value,
-        onBackButtonPressed = { navController.popBackStack() },
+        onBackButtonPressed = {
+            if (!navController.popBackStack()) {
+                navController.navigate(Routes.HomeScreen.route) {
+                    popUpTo(Routes.HomeScreen.route) { inclusive = true }
+                    launchSingleTop = true
+                }
+            }
+        },
         onRetry = {
             viewModel.setCharacterId(characterId)
             viewModel.dispatchIntent(CharacterInfoIntent.CharacterInfo)
