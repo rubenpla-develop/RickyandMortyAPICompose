@@ -80,7 +80,9 @@ fun homeRoute(
     homeScreen(
         uiState = uiState.value,
         onCharacterClicked = { id ->
-            navigationController.navigate(Routes.CharacterInfo.createRoute(id))
+            navigationController.navigate(Routes.CharacterInfo.createRoute(id)) {
+                launchSingleTop = true
+            }
         },
     )
 }
