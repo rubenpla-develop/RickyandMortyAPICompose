@@ -12,6 +12,8 @@ import androidx.compose.ui.test.performClick
 import androidx.test.platform.app.InstrumentationRegistry
 import com.rickandmortyapi.R
 import com.rickandmortyapi.ui.common.homeAppBar
+import com.rickandmortyapi.ui.testtags.TestTags.HOME_APP_BAR_CONTEXTUAL_ACTIONS
+import com.rickandmortyapi.ui.testtags.TestTags.HOME_APP_BAR_TITLE
 import com.rickandmortyapi.ui.theme.rickAndMortyTheme
 import org.hamcrest.MatcherAssert.assertThat
 import org.hamcrest.Matchers.`is`
@@ -37,7 +39,7 @@ class HomeAppBarTest {
             }
         }
 
-        composeTestRule.onNodeWithTag(context.getString(R.string.test_tag_home_app_bar_title)).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(HOME_APP_BAR_TITLE).assertIsDisplayed()
     }
 
     @Test
@@ -52,7 +54,7 @@ class HomeAppBarTest {
             }
         }
 
-        composeTestRule.onNodeWithTag(context.getString(R.string.test_tag_home_app_bar_contextual_actions)).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(HOME_APP_BAR_CONTEXTUAL_ACTIONS).assertIsDisplayed()
         composeTestRule.onNodeWithContentDescription(context.getString(R.string.content_description_home_app_bar_contextual_actions)).assertIsDisplayed()
     }
 
@@ -87,7 +89,7 @@ class HomeAppBarTest {
             }
         }
 
-        composeTestRule.onNodeWithTag(context.getString(R.string.test_tag_home_app_bar_contextual_actions)).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(HOME_APP_BAR_CONTEXTUAL_ACTIONS).assertIsDisplayed()
         composeTestRule.onNodeWithContentDescription(context.getString(R.string.content_description_home_app_bar_contextual_actions)).performClick()
 
         assertThat(contextualActionsClicked, `is`(true))

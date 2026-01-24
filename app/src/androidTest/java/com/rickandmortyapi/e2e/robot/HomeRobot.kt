@@ -11,6 +11,7 @@ import androidx.test.ext.junit.rules.ActivityScenarioRule
 import androidx.test.platform.app.InstrumentationRegistry
 import com.rickandmortyapi.R
 import com.rickandmortyapi.ui.activity.MainActivity
+import com.rickandmortyapi.ui.testtags.TestTags.CHARACTER_GRID
 
 class HomeRobot(
     private val rule: AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActivity>,
@@ -30,12 +31,12 @@ class HomeRobot(
     }
 
     fun verifyHomeVisible(): HomeRobot {
-        rule.onNodeWithTag(context.getString(R.string.test_tag_character_grid)).assertIsDisplayed()
+        rule.onNodeWithTag(CHARACTER_GRID).assertIsDisplayed()
         return this
     }
 
     fun scrollToCharacterAt(index: Int): HomeRobot {
-        rule.onNodeWithTag(context.getString(R.string.test_tag_character_grid))
+        rule.onNodeWithTag(CHARACTER_GRID)
             .performScrollToIndex(index)
         return this
     }

@@ -16,6 +16,9 @@ import com.rickandmortyapi.characterList.ui.viewModel.CharactersListViewModel
 import com.rickandmortyapi.characterList.ui.viewModel.HomeIntent
 import com.rickandmortyapi.characterList.ui.viewModel.HomeState
 import com.rickandmortyapi.ui.navigation.Routes
+import com.rickandmortyapi.ui.testtags.TestTags.CHARACTER_GRID
+import com.rickandmortyapi.ui.testtags.TestTags.CHARACTER_ITEM
+import com.rickandmortyapi.ui.testtags.TestTags.HOME_APP_BAR_TITLE
 import com.rickandmortyapi.ui.theme.rickAndMortyTheme
 import com.rickandmortyapi.utils.CharactersFakeData
 import com.rickandmortyapi.utils.ComposeIdlingResource
@@ -75,7 +78,7 @@ class HomeScreenTest {
         }
 
         composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithTag(context.getString(R.string.test_tag_home_app_bar_title)).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(HOME_APP_BAR_TITLE).assertIsDisplayed()
     }
 
     @Test
@@ -123,7 +126,7 @@ class HomeScreenTest {
         )
 
         composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithTag(context.getString(R.string.test_tag_character_grid)).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(CHARACTER_GRID).assertIsDisplayed()
     }
 
     @Test
@@ -149,7 +152,7 @@ class HomeScreenTest {
         }
 
         composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithTag(context.getString(R.string.test_tag_character_item)).assertIsDisplayed()
+        composeTestRule.onNodeWithTag(CHARACTER_ITEM).assertIsDisplayed()
     }
 
     @Test
@@ -174,7 +177,7 @@ class HomeScreenTest {
         }
 
         composeTestRule.waitForIdle()
-        composeTestRule.onNodeWithTag(context.getString(R.string.test_tag_character_item)).performClick()
+        composeTestRule.onNodeWithTag(CHARACTER_ITEM).performClick()
         verify { mockNavController.navigate(expectedRoute) }
     }
 }

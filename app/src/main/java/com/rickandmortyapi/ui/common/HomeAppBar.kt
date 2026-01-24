@@ -18,6 +18,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import com.rickandmortyapi.R
+import com.rickandmortyapi.ui.testtags.TestTags.HOME_APP_BAR
+import com.rickandmortyapi.ui.testtags.TestTags.HOME_APP_BAR_CONTEXTUAL_ACTIONS
+import com.rickandmortyapi.ui.testtags.TestTags.HOME_APP_BAR_TITLE
 import com.rickandmortyapi.ui.theme.PinkA400
 import com.rickandmortyapi.ui.theme.White
 
@@ -31,12 +34,11 @@ fun homeAppBar(title: String, contextualActions: () -> Unit, modifier: Modifier)
             Text(
                 text = title,
                 modifier = Modifier.testTag(
-                    stringResource(R.string.test_tag_home_app_bar_title),
+                    HOME_APP_BAR_TITLE,
                 ),
             )
         },
         actions = {
-            // val context = LocalContext.current
             val description = context.getString(R.string.content_description_home_app_bar_title)
             IconButton(
                 onClick = {
@@ -45,7 +47,7 @@ fun homeAppBar(title: String, contextualActions: () -> Unit, modifier: Modifier)
                 },
                 modifier = Modifier.semantics {
                     contentDescription = description
-                }.testTag(stringResource(R.string.test_tag_home_app_bar_contextual_actions)),
+                }.testTag(HOME_APP_BAR_CONTEXTUAL_ACTIONS),
             ) {
                 Icon(
                     imageVector = Icons.Filled.FilterList,
@@ -54,7 +56,7 @@ fun homeAppBar(title: String, contextualActions: () -> Unit, modifier: Modifier)
                 )
             }
         },
-        modifier = modifier.testTag(stringResource(R.string.test_tag_home_app_bar)),
+        modifier = modifier.testTag(HOME_APP_BAR),
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = PinkA400,
             titleContentColor = White,
