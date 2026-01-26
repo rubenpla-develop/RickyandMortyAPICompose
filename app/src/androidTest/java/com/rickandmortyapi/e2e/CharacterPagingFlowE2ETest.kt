@@ -32,12 +32,14 @@ class CharacterPagingFlowE2ETest : BaseE2ETest() {
     fun scroll_through_multiple_character_pages() {
         val home = HomeRobot(composeTestRule)
 
-        home.verifyHomeVisible()
-            .waitForCharacters()
+        home.verifyHomeVisible(timeout = 10_000)
+            .waitForCharacters(timeout = 15_000)
 
-        listOf(20, 40).forEach { targetIndex ->
-            home.scrollToCharacterAt(targetIndex)
-                .waitForCharacterAtIndex(targetIndex)
+        // Scroll progresivo: reduce fallos por cargas lentas/red
+        val targets = listOf(10, 20, 30, 40)
+        for (target in targets) {
+            home.scrollToCharacterAt(target)
+                .waitForCharacterAtIndex(target, timeout = 20_000)
         }
 
         composeTestRule.onAllNodesWithTag(CHARACTER_ITEM)[40].assertExists()
