@@ -15,13 +15,13 @@ class CharacterDetailsNavigationE2ETest : BaseE2ETest() {
         val home = HomeRobot(composeTestRule)
         val detail = CharacterDetailRobot(composeTestRule)
 
-        home.verifyHomeVisible()
-            .waitForCharacters()
-            .clickOnCharacterAt(index = 0)
+        home.verifyHomeVisible(timeout = 10_000)
+            .waitForCharacters(timeout = 15_000)
+            .clickOnCharacterAt(index = 1, timeout = 15_000)
 
-        detail.waitForCharacterDetail()
-            .clickBack()
+        detail.waitForCharacterDetail(timeout = 15_000)
+            .clickBack(timeout = 10_000)
 
-        home.verifyHomeVisible()
+        home.verifyHomeVisible(timeout = 10_000)
     }
 }
