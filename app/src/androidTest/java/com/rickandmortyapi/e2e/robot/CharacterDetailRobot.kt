@@ -13,19 +13,18 @@ import com.rickandmortyapi.ui.testtags.TestTags.CHARACTER_DETAIL_BACK_BUTTON
 class CharacterDetailRobot(
     private val rule: AndroidComposeTestRule<ActivityScenarioRule<MainActivity>, MainActivity>,
 ) {
-    fun waitForCharactersDetailLoad(timeout: Long = 5000L): CharacterDetailRobot {
+    fun waitForCharacterDetail(timeout: Long = 10_000L): CharacterDetailRobot {
         rule.waitUntil(timeoutMillis = timeout) {
-            rule.onAllNodesWithTag("profileCharacterDetails").fetchSemanticsNodes().isNotEmpty()
+            rule.onAllNodesWithTag(CHARACTER_DETAILS).fetchSemanticsNodes().isNotEmpty()
         }
-        return this
-    }
-
-    fun verifyProfileVisible(): CharacterDetailRobot {
         rule.onNodeWithTag(CHARACTER_DETAILS).assertIsDisplayed()
         return this
     }
 
-    fun clickBackButton(): CharacterDetailRobot {
+    fun clickBack(timeout: Long = 5_000L): CharacterDetailRobot {
+        rule.waitUntil(timeoutMillis = timeout) {
+            rule.onAllNodesWithTag(CHARACTER_DETAIL_BACK_BUTTON).fetchSemanticsNodes().isNotEmpty()
+        }
         rule.onNodeWithTag(CHARACTER_DETAIL_BACK_BUTTON).performClick()
         return this
     }
