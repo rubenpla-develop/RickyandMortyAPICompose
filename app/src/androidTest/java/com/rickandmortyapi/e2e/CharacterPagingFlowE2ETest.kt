@@ -1,12 +1,10 @@
 package com.rickandmortyapi.e2e
 
-import android.content.Context
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import androidx.test.platform.app.InstrumentationRegistry
-import com.rickandmortyapi.R
 import com.rickandmortyapi.e2e.base.BaseE2ETest
 import com.rickandmortyapi.e2e.robot.HomeRobot
+import com.rickandmortyapi.ui.testtags.TestTags.CHARACTER_ITEM
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -30,22 +28,18 @@ class CharacterPagingFlowE2ETest : BaseE2ETest() {
 //        composeTestRule.onNodeWithTag("LoadingItem").assertIsDisplayed()
 //    }
 
-    private val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
-
     @Test
     fun scroll_through_multiple_character_pages() {
-        val homeRobot = HomeRobot(composeTestRule)
+        val home = HomeRobot(composeTestRule)
 
-        homeRobot.verifyHomeVisible()
+        home.verifyHomeVisible()
             .waitForCharacters()
 
-        // Simulamos 2 paginaciones
         listOf(20, 40).forEach { targetIndex ->
-            homeRobot.scrollToCharacterAt(targetIndex)
+            home.scrollToCharacterAt(targetIndex)
                 .waitForCharacterAtIndex(targetIndex)
         }
 
-        // Validamos la visibilidad del ultimo item
-        composeTestRule.onAllNodesWithTag(context.getString(R.string.test_tag_character_item))[40].assertExists()
+        composeTestRule.onAllNodesWithTag(CHARACTER_ITEM)[40].assertExists()
     }
 }

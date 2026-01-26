@@ -1,27 +1,27 @@
 package com.rickandmortyapi.e2e
 
-import android.content.Context
-import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithTag
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import androidx.test.platform.app.InstrumentationRegistry
-import com.rickandmortyapi.ui.activity.MainActivity
-import com.rickandmortyapi.ui.testtags.TestTags.HOME_APP_BAR_TITLE
-import org.junit.Rule
+import com.rickandmortyapi.e2e.base.BaseE2ETest
+import com.rickandmortyapi.e2e.robot.CharacterDetailRobot
+import com.rickandmortyapi.e2e.robot.HomeRobot
 import org.junit.Test
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
-class CharacterFlowE2ETest {
-
-    @get:Rule
-    val composeTestRule = createAndroidComposeRule<MainActivity>()
-
-    private val context: Context = InstrumentationRegistry.getInstrumentation().targetContext
+class CharacterFlowE2ETest : BaseE2ETest() {
 
     @Test
-    fun when_app_launches_home_screen_should_be_visible() {
-        composeTestRule.onNodeWithTag(HOME_APP_BAR_TITLE).assertIsDisplayed()
+    fun open_character_detail_then_return_to_home() {
+        val home = HomeRobot(composeTestRule)
+        val detail = CharacterDetailRobot(composeTestRule)
+
+        home.verifyHomeVisible()
+            .waitForCharacters()
+            .clickOnCharacterAt(index = 1)
+
+        detail.waitForCharacterDetail()
+            .clickBack()
+
+        home.verifyHomeVisible()
     }
 }

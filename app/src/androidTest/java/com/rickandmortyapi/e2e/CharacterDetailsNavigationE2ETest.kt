@@ -11,17 +11,16 @@ import org.junit.runner.RunWith
 class CharacterDetailsNavigationE2ETest : BaseE2ETest() {
 
     @Test
-    fun navigate_from_home_to_profile_and_back() {
+    fun navigate_home_to_detail_and_back() {
         val home = HomeRobot(composeTestRule)
-        val profile = CharacterDetailRobot(composeTestRule)
+        val detail = CharacterDetailRobot(composeTestRule)
 
         home.verifyHomeVisible()
             .waitForCharacters()
-            .clickOnCharacterAt(0)
+            .clickOnCharacterAt(index = 0)
 
-        profile.waitForCharactersDetailLoad()
-            .verifyProfileVisible()
-            .clickBackButton()
+        detail.waitForCharacterDetail()
+            .clickBack()
 
         home.verifyHomeVisible()
     }
