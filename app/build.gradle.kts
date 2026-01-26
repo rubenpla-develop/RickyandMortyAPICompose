@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.hilt)
     alias(libs.plugins.spotless)
     id("org.jetbrains.kotlin.kapt")
+    alias(libs.plugins.android.junit5)
 }
 
 android {
@@ -69,6 +70,12 @@ android {
     kotlinOptions {
         jvmTarget = "1.8"
     }
+
+    testOptions {
+        unitTests.all {
+            it.useJUnitPlatform()
+        }
+    }
 }
 
 dependencies {
@@ -117,6 +124,13 @@ dependencies {
     debugImplementation(libs.androidx.ui.test.manifest)
     debugImplementation(libs.compose.ui.tooling) // Herramientas de inspección en modo debug
     debugImplementation(libs.compose.ui.test.manifest) // Soporte para tests UI en modo debug
+
+    // Modern stack (JUnit 5 + Kotest assertions) while keeping JUnit4 tests running via Vintage
+    testImplementation(libs.junit.jupiter.api)
+    testImplementation(libs.junit.jupiter.params)
+    testRuntimeOnly(libs.junit.jupiter.engine)
+    testRuntimeOnly(libs.junit.vintage.engine)
+    testImplementation(libs.kotest.assertions.core)
 }
 
 spotless {
