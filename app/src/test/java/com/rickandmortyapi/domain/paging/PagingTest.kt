@@ -9,7 +9,7 @@ import com.rickandmortyapi.domain.paging.util.FakeData
 import io.mockk.MockKAnnotations
 import io.mockk.coEvery
 import io.mockk.mockk
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert
 import org.junit.Before
 import org.junit.Test
@@ -24,33 +24,37 @@ class PagingTest {
     }
 
     @Test
-    fun should_get_same_amount_of_result_as_specified_in_paging_load() = runBlocking {
-        coEvery { mockRepository.getCharacters(any()) } returns
-            com.rickandmortyapi.domain.entities.base.Record(
-                FakeData.getCharactersFakeList(),
-                null,
-            )
+    fun should_return_page_with_data_when_repository_returns_success() = runTest {
+        val characters = FakeData.getCharactersFakeList(pages = 5)
+
+        coEvery { mockRepository.getCharacters(any()) } returns Record(characters, null)
+
         val pagingSource = CharactersSource(mockRepository)
+
+        val result = pagingSource.load(
+            PagingSource.LoadParams.Refresh(
+                key = null,
+                loadSize = 2,
+                placeholdersEnabled = false,
+            ),
+        )
+
         Assert.assertEquals(
             PagingSource.LoadResult.Page(
-                data = FakeData.getCharactersFakeList().characterEntities,
+                data = characters.characterEntities,
                 prevKey = null,
                 nextKey = 2,
             ),
-            pagingSource.load(
-                PagingSource.LoadParams.Refresh(
-                    key = null,
-                    loadSize = 2,
-                    placeholdersEnabled = false,
-                ),
-            ),
+            result,
         )
     }
 
     @Test
-    fun should_get_error_if_server_gives_error_response() = runBlocking {
+    fun should_get_error_if_repository_returns_error_record() = runTest {
         coEvery { mockRepository.getCharacters(any()) } returns Record(null, ErrorRecord.GenericError)
+
         val pagingSource = CharactersSource(mockRepository)
+
         val result = pagingSource.load(
             PagingSource.LoadParams.Refresh(
                 key = null,
